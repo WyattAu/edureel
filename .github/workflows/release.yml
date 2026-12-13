@@ -12,6 +12,7 @@ permissions:
 jobs:
   changesets:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     # Armed via repo *variable* RELEASE_ENABLED=true (+ NPM_TOKEN secret)
     # so fresh templates stay green (skipped) instead of red.
     if: ${{ github.repository_owner == 'WyattAu' && vars.RELEASE_ENABLED == 'true' }}
@@ -41,6 +42,7 @@ jobs:
   sbom:
     name: SBOM (CycloneDX)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
